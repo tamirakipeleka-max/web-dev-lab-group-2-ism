@@ -126,3 +126,6 @@ they always go through `{% static %}` so the URL stays correct if
 
 9.Tamira Hija Kipeleka 
 33283/T.2024
+
+10.Avith Fredrick Mbuya 
+32256/T.2023
