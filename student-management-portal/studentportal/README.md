@@ -100,3 +100,19 @@ page only contains what's unique to it.
 app's `static/` folder in dev. Templates never hardcode a static path —
 they always go through `{% static %}` so the URL stays correct if
 `STATIC_URL` or the storage backend changes later.
+###Member participated
+1.Baraka Samwel John  34419/T.2024
+2.Elitruda Robart Makupa 34204/T.2024
+3.Denice Muganyizi boniphace
+32367/T.2024
+4.Simwata Chrispin Mwansanga 
+34383/T.2024
+5.Aidanus Rutakyamilwa Ignati 33792/T.2024
+6.Irene Tumaini Mushi
+34495/T.2024 
+7.Rozalia Nyamkubi Mayaya
+33837/T.2024
+8.Ashirafu saidi musa
+34241/T.2024
+9.Tamira Hija Kipeleka 
+33283/T.2024
