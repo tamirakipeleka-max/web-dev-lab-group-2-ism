@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ page_title }}{% endblock %} · Student Records Portal DEMO123</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+    {# ---- Static CSS: one shared stylesheet, loaded via {% static %} ---- #}
+    <link rel="stylesheet" href="{% static 'portal/css/style.css' %}">
+
+    {# Hook for a page to add extra <head> content without touching base.html #}
+    {% block extra_head %}{% endblock %}
+
+</head>
+<body>
+
+    <div class="shell">
+
+        {# ---- Shared sidebar: primary vertical navigation, included on every page ---- #}
+        {% include 'portal/includes/sidebar.html' %}
+
+        <div class="shell__main">
+
+            {# ---- Shared header: top bar with search + profile ---- #}
+            {% include 'portal/includes/header.html' %}
+
+            {# ---- Shared navbar: contextual breadcrumb / record strip ---- #}
+            {% include 'portal/includes/navbar.html' %}
+
+            <main class="content">
+                {% block content %}
+                <p>This page has not defined a content block yet.</p>
+                {% endblock %}
+            </main>
+
+            {# ---- Shared footer ---- #}
+            {% include 'portal/includes/footer.html' %}
+
+        </div>
+    </div>
+
+    {# ---- Static JavaScript, loaded via {% static %} ---- #}
+    <script src="{% static 'portal/js/script.js' %}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

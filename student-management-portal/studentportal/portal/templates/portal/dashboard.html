@@ -1,0 +1,79 @@
+{% extends 'portal/base.html' %}
+{% load portal_extras %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1 class="content__title">Registrar Dashboard</h1>
+    <p class="content__subtitle">Overview of enrolment across all departments this term.</p>
+
+    {# ---- Dynamic statistics cards: built from a Python list, not typed by hand ---- #}
+    <div class="stat-grid">
+        {% for stat in stats %}
+        <div class="stat-card">
+            <p class="stat-card__label">{{ stat.label }}</p>
+            <p class="stat-card__value">{{ stat.value }}</p>
+            <p class="stat-card__trend">{{ stat.trend }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if courses_near_capacity %}
+    <div class="panel">
+        <div class="panel__head">
+            <h2>Courses Near Capacity</h2>
+            <span class="panel__count">{{ courses_near_capacity|length }} of {{ stats.1.value }}</span>
+        </div>
+        <table class="ledger">
+            <thead>
+                <tr><th>Code</th><th>Course</th><th>Lecturer</th><th>Enrolment</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for c in courses_near_capacity %}
+                <tr>
+                    <td class="mono">{{ c.code }}</td>
+                    <td>{{ c.name }}</td>
+                    <td>{{ c.lecturer }}</td>
+                    <td>
+                        <div class="capacity">
+                            <div class="capacity__track">
+                                <div class="capacity__fill" style="width: {{ c.enrolled|capacity_percent:c.capacity }}%;"></div>
+                            </div>
+                            <span class="capacity__pct">{{ c.enrolled|capacity_percent:c.capacity }}%</span>
+                        </div>
+                    </td>
+                    <td><span class="{{ c.status|status_badge }}">{{ c.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    {# ---- Dynamic table: recent students, sliced in the view (STUDENTS[:5]) ---- #}
+    <div class="panel">
+        <div class="panel__head">
+            <h2>Recently Registered Students</h2>
+            <a href="{% url 'portal:students' %}" class="panel__count">View all →</a>
+        </div>
+        <table class="ledger">
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Department</th><th>GPA</th><th>Joined</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for s in recent_students %}
+                <tr>
+                    <td class="mono">{{ s.id }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.department }}</td>
+                    <td class="mono">{{ s.gpa|floatformat:1 }}</td>
+                    <td>{{ s.joined|date:"d M Y" }}</td>
+                    <td><span class="{{ s.status|status_badge }}">{{ s.status }}</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6">No students registered yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Departments{% endblock %}
+
+{% block content %}
+    <h1 class="content__title">Departments</h1>
+    <p class="content__subtitle">{{ departments|length }} academic departments.</p>
+
+    <div class="card-grid">
+        {% for d in departments %}
+        <div class="dept-card">
+            <p class="dept-card__name">{{ d.name }}</p>
+            <div class="dept-card__row"><span>Head of Department</span><span>{{ d.head }}</span></div>
+            <div class="dept-card__row"><span>Students</span><span class="mono">{{ d.students }}</span></div>
+            <div class="dept-card__row"><span>Lecturers</span><span class="mono">{{ d.lecturers }}</span></div>
+            <div class="dept-card__row"><span>Established</span><span class="mono">{{ d.established }}</span></div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

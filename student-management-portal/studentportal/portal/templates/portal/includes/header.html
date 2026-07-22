@@ -1,0 +1,19 @@
+{% load portal_extras %}
+<header class="header">
+    <button type="button" class="header__menu-btn" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <form class="header__search" role="search" onsubmit="return false;">
+        <span class="header__search-icon">⌕</span>
+        <input type="text" placeholder="Search students, courses, lecturers…" aria-label="Search records">
+    </form>
+
+    <div class="header__actions">
+        <a href="{% url 'portal:settings' %}" class="header__icon-btn" title="Settings">⚙</a>
+        <a href="{% url 'portal:profile' %}" class="header__profile">
+            <span class="avatar">{{ profile.name|default:"Registrar Admin"|initials }}</span>
+            <span class="header__profile-text">
+                <span class="header__profile-name">{{ profile.name|default:"Registrar Admin" }}</span>
+                <span class="header__profile-role">{{ profile.role|default:"System Administrator" }}</span>
+            </span>
+        </a>
+    </div>
+</header>

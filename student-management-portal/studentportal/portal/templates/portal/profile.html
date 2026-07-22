@@ -1,0 +1,36 @@
+{% extends 'portal/base.html' %}
+{% load portal_extras %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+    <h1 class="content__title">Profile</h1>
+    <p class="content__subtitle">Your account details as registrar system administrator.</p>
+
+    <div class="profile-card">
+        <span class="avatar">{{ profile.name|initials }}</span>
+        <div>
+            <h2>{{ profile.name }}</h2>
+            <p>{{ profile.role }} · {{ profile.department }}</p>
+        </div>
+    </div>
+
+    <dl class="detail-grid">
+        <div class="detail-item">
+            <dt>Email</dt>
+            <dd>{{ profile.email }}</dd>
+        </div>
+        <div class="detail-item">
+            <dt>Phone</dt>
+            <dd>{{ profile.phone }}</dd>
+        </div>
+        <div class="detail-item">
+            <dt>Department</dt>
+            <dd>{{ profile.department }}</dd>
+        </div>
+        <div class="detail-item">
+            <dt>Staff Since</dt>
+            <dd>{{ profile.joined|date:"F Y" }}</dd>
+        </div>
+    </dl>
+{% endblock %}

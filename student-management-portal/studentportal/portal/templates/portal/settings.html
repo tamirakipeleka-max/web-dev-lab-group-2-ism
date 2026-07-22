@@ -1,0 +1,51 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+    <h1 class="content__title">Settings</h1>
+    <p class="content__subtitle">Preferences for this workstation. (Front-end only — no data is persisted.)</p>
+
+    <div class="settings-group">
+        <p class="settings-group__title">Notifications</p>
+        <div class="settings-row">
+            <div>
+                <div class="settings-row__label">Email digest</div>
+                <div class="settings-row__desc">Weekly summary of enrolment changes.</div>
+            </div>
+            <div class="toggle is-on"></div>
+        </div>
+        <div class="settings-row">
+            <div>
+                <div class="settings-row__label">Capacity alerts</div>
+                <div class="settings-row__desc">Notify when a course reaches 90% capacity.</div>
+            </div>
+            <div class="toggle is-on"></div>
+        </div>
+        <div class="settings-row">
+            <div>
+                <div class="settings-row__label">SMS alerts</div>
+                <div class="settings-row__desc">Send critical alerts via SMS.</div>
+            </div>
+            <div class="toggle"></div>
+        </div>
+    </div>
+
+    <div class="settings-group">
+        <p class="settings-group__title">Display</p>
+        <div class="settings-row">
+            <div>
+                <div class="settings-row__label">Compact tables</div>
+                <div class="settings-row__desc">Reduce row height in data tables.</div>
+            </div>
+            <div class="toggle"></div>
+        </div>
+        <div class="settings-row">
+            <div>
+                <div class="settings-row__label">Show record timestamps</div>
+                <div class="settings-row__desc">Display the "record viewed" stamp in the breadcrumb bar.</div>
+            </div>
+            <div class="toggle is-on"></div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'portal/base.html' %}
+{% load portal_extras %}
+
+{% block title %}Lecturers{% endblock %}
+
+{% block content %}
+    <h1 class="content__title">Lecturers</h1>
+    <p class="content__subtitle">{{ lecturers|length }} teaching staff across all departments.</p>
+
+    <div class="card-grid">
+        {% for l in lecturers %}
+        <div class="lecturer-card">
+            <span class="avatar" style="margin-bottom:10px;">{{ l.name|initials }}</span>
+            <p class="lecturer-card__name">{{ l.name }}</p>
+            <div class="lecturer-card__row"><span>Department</span><span>{{ l.department }}</span></div>
+            <div class="lecturer-card__row"><span>Courses</span><span class="mono">{{ l.courses }}</span></div>
+            <div class="lecturer-card__row"><span>Office</span><span class="mono">{{ l.office }}</span></div>
+            <div class="lecturer-card__row"><span>Email</span><span>{{ l.email }}</span></div>
+        </div>
+        {% empty %}
+        <p>No lecturers on record.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% load static %}
+<aside class="sidebar">
+    <div class="sidebar__brand">
+        <img src="{% static 'portal/images/crest.svg' %}" alt="" class="sidebar__crest">
+        <div class="sidebar__wordmark">
+            <span class="sidebar__title">Kilimo University</span>
+            <span class="sidebar__subtitle">Records Portal</span>
+        </div>
+    </div>
+
+    <nav class="sidebar__nav" aria-label="Primary">
+        <a href="{% url 'portal:dashboard' %}" class="sidebar__link {% if active == 'dashboard' %}sidebar__link--active{% endif %}">
+            <span class="sidebar__icon">⌂</span> Dashboard
+        </a>
+        <a href="{% url 'portal:students' %}" class="sidebar__link {% if active == 'students' %}sidebar__link--active{% endif %}">
+            <span class="sidebar__icon">☰</span> Students
+        </a>
+        <a href="{% url 'portal:courses' %}" class="sidebar__link {% if active == 'courses' %}sidebar__link--active{% endif %}">
+            <span class="sidebar__icon">▤</span> Courses
+        </a>
+        <a href="{% url 'portal:lecturers' %}" class="sidebar__link {% if active == 'lecturers' %}sidebar__link--active{% endif %}">
+            <span class="sidebar__icon">✎</span> Lecturers
+        </a>
+        <a href="{% url 'portal:departments' %}" class="sidebar__link {% if active == 'departments' %}sidebar__link--active{% endif %}">
+            <span class="sidebar__icon">⌘</span> Departments
+        </a>
+
+        <div class="sidebar__divider"></div>
+
+        <a href="{% url 'portal:profile' %}" class="sidebar__link {% if active == 'profile' %}sidebar__link--active{% endif %}">
+            <span class="sidebar__icon">◐</span> Profile
+        </a>
+        <a href="{% url 'portal:settings' %}" class="sidebar__link {% if active == 'settings' %}sidebar__link--active{% endif %}">
+            <span class="sidebar__icon">⚙</span> Settings
+        </a>
+    </nav>
+
+    <div class="sidebar__foot">
+        <span class="sidebar__foot-label">Academic Year</span>
+        <span class="sidebar__foot-value">2025 / 2026</span>
+    </div>
+</aside>

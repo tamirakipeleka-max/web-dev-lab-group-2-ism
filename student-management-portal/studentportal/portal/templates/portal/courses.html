@@ -1,0 +1,50 @@
+{% extends 'portal/base.html' %}
+{% load portal_extras %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+    <h1 class="content__title">Courses 123456
+        
+    </h1>
+    <p class="content__subtitle">{{ courses|length }} courses offered this term across all departments.</p>
+
+    <div class="panel">
+        <div class="panel__head">
+            <h2>Course Catalogue</h2>
+            <input type="text" data-table-filter="coursesTable" placeholder="Filter by course or lecturer…"
+                   style="padding:6px 10px;border:1px solid var(--border);border-radius:3px;font-size:12.5px;">
+        </div>
+        <table class="ledger" id="coursesTable">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Course</th>
+                    <th>Department</th>
+                    <th>Lecturer</th>
+                    <th>Enrolment</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in courses %}
+                <tr>
+                    <td class="mono">{{ c.code }}</td>
+                    <td>{{ c.name }}</td>
+                    <td>{{ c.department }}</td>
+                    <td>{{ c.lecturer }}</td>
+                    <td>
+                        <div class="capacity">
+                            <div class="capacity__track">
+                                <div class="capacity__fill" style="width: {{ c.enrolled|capacity_percent:c.capacity }}%;"></div>
+                            </div>
+                            <span class="capacity__pct">{{ c.enrolled }}/{{ c.capacity }}</span>
+                        </div>
+                    </td>
+                    <td><span class="{{ c.status|status_badge }}">{{ c.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

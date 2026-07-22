@@ -1,0 +1,10 @@
+<nav class="navbar" aria-label="Breadcrumb">
+    <div class="navbar__crumb">
+        <a href="{% url 'portal:dashboard' %}">Home</a>
+        <span class="navbar__sep">/</span>
+        <span class="navbar__current">{{ page_title|default:"Page" }}</span>
+    </div>
+    <div class="navbar__meta">
+        <span class="navbar__stamp">Record viewed {% now "d M Y, H:i" %}</span>
+    </div>
+</nav>
