@@ -1,8 +1,8 @@
-# Student Management Portal — Advanced Django Templates (GROUP 2)
+# Student Management Portal — Advanced Django Templates (GROUP 2) ISM 
 
 A Django project demonstrating template inheritance, includes, filters,
 tags, and static file handling. Data is hardcoded in `portal/views.py`
-(database use was optional per the brief).
+(we include the use of database in this project but was optional)
 
 ## Run it
 
@@ -19,7 +19,7 @@ Pages: Dashboard `/`, Students `/students/`, Courses `/courses/`,
 Lecturers `/lecturers/`, Departments `/departments/`, Profile `/profile/`,
 Settings `/settings/`.
 
-## Folder organization (and why)
+## organization of folders and the reason of that organization.
 
 ```
 studentportal/          project-level config — settings, root urls.py, wsgi/asgi
@@ -48,56 +48,50 @@ portal/                 the app — a real Django project can have several
         images/crest.svg      the sidebar logo
 ```
 
-**Why `templates/portal/` and not just `templates/`?** Django looks up
+## Reasons we use`templates/portal/` because Django looks up
 templates by relative path across *all* installed apps' `templates/`
-folders. If two apps both had a `templates/base.html`, whichever loads
-first would silently win. Namespacing under the app's own name
+folders. If two apps both had a `templates/base.html`.
 (`templates/portal/...`) avoids that collision — this is the standard
-production convention, not just a preference.
+production convention.
 
-## Concept → file map (for the demonstration)
+*** Concept → file map ,,,this is used for the demonstration.
 
 | Concept | Where to show it |
-|---|---|
 | Base template | `templates/portal/base.html` |
-| Blocks | `{% block content %}` etc. in `base.html`; overridden in `dashboard.html` |
-| Extending | `{% extends 'portal/base.html' %}` — first line of every page template |
-| Including | `{% include 'portal/includes/sidebar.html' %}` etc. in `base.html` |
-| Template inheritance vs. include | see "Peer teaching notes" below |
-| Built-in filters | `\|date`, `\|floatformat`, `\|length`, `\|default` — throughout |
-| Custom filters | `portal_extras.py`, loaded with `{% load portal_extras %}` |
+| Blocks | `{% block content %}`in `base.html`; overridden in `dashboard.html` |
+| Extending | `{% extends 'portal/base.html' %}` — first line in every page template |
+| Including | `{% include 'portal/includes/sidebar.html' %}`. in `base.html` |
+| Template inheritance vs. include | "Peer teaching notes"|
+| Built-in filters | `\|date`, `\|floatformat`, `\|length`, `\|default` — throughout|
+| Custom filters | `portal_extras.py`, loaded with `{% load portal_extras %}` 
 | Built-in tags | `{% for %}`, `{% if %}/{% elif %}/{% else %}`, `{% url %}`, `{% now %}`, `{% empty %}` |
 | URL tag | `{% url 'portal:students' %}` in `sidebar.html` — never hardcode `/students/` |
 | Static files | `{% load static %}` + `{% static 'portal/css/style.css' %}` in `base.html` |
 | Navigation highlighting | `sidebar.html`: `{% if active == 'students' %}sidebar__link--active{% endif %}`, driven by `context['active']` set in each view |
-| Dynamic tables | `{% for %}` loops over `students`, `courses`, etc. in each template |
+| Dynamic tables | `{% for %}` loops over `students`, `courses`, in each template |
 | Dynamic statistics cards | `dashboard.html` loops over `stats` (built in `views.py`) |
 
-## Peer teaching notes
-
-**Why template inheritance matters.** Without it, the `<html>`, sidebar,
+***Teaching notes
+**Reason behind template inheritance matters.,,, Without it, the `<html>`, sidebar,
 header, and footer markup would be copy-pasted into all 7 page templates.
 Change the sidebar once and you'd need to edit it in 7 places — and
 they will drift out of sync. With `base.html` + `{% block %}`, every
 page only contains what's unique to it.
 
-**`{% include %}` vs `{% extends %}`.**
-- `{% extends %}` is *one per template*, must be the first tag, and sets
-  up a parent/child relationship where the child overrides named
+##`{% include %}` vs `{% extends %}`.
+- `{% extends %}` **is used to inherit the structure of a parent template, making it easy to maintain a consistent layout across multiple pages.
   `{% block %}` regions. Use it for whole-page layout.
-- `{% include %}` drops another template's rendered output in place,
-  as many times as you like, anywhere in the file. Use it for reusable
-  fragments — a card, a table row, a nav bar — that don't need blocks.
+- `{% include %}`inserts another template into the current page wherever it is needed. It is useful for reusable components such as headers, navigation bars, sidebars, footers, or table rows. These components are independent sections, so they are included rather than extended.
   This project's `sidebar.html`, `header.html`, `navbar.html`, and
   `footer.html` are all includes, not extended templates, because
   they're components, not page skeletons.
 
-**Common template tags used here:** `{% extends %}`, `{% include %}`,
+*Common template tags used are:*`{% extends %}`, `{% include %}`,
 `{% block %}`/`{% endblock %}`, `{% for %}`/`{% empty %}`/`{% endfor %}`,
 `{% if %}`/`{% elif %}`/`{% else %}`/`{% endif %}`, `{% url %}`,
 `{% load %}`, `{% static %}`, `{% now %}`.
 
-**Common template filters used here:** `|date`, `|floatformat`,
+**Common template filters used are:**`|date`, `|floatformat`,
 `|length`, `|default`, plus the custom `|status_badge`,
 `|capacity_percent`, `|initials` in `portal_extras.py`.
 
